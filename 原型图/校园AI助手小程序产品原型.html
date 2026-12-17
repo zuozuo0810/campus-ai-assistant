@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>校园AI助手 · 小程序产品原型</title>
+<style>
+  :root {
+    --sky: #a8c8e8;
+    --card: #f8f0dc;
+    --cream: #fffdf4;
+    --ink: #3e3226;
+    --ink-soft: #5a4632;
+    --muted: #8a7f6a;
+    --gold: #d98e2b;
+    --line: #d8c9a3;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: #eef3f8;
+    color: #2c2c2a;
+    line-height: 1.6;
+    padding: 40px 20px 80px;
+  }
+  .doc {
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  .doc-header {
+    text-align: center;
+    margin-bottom: 8px;
+  }
+  .doc-header h1 {
+    font-size: 28px;
+    font-weight: 600;
+    color: #2c2c2a;
+  }
+  .doc-header p {
+    color: #5f5e5a;
+    font-size: 14px;
+    margin-top: 6px;
+  }
+  .doc-meta {
+    text-align: center;
+    color: #888780;
+    font-size: 13px;
+    margin: 12px 0 40px;
+  }
+  .section {
+    margin-bottom: 48px;
+  }
+  .section-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: #2c2c2a;
+    margin-bottom: 4px;
+  }
+  .section-desc {
+    color: #5f5e5a;
+    font-size: 13px;
+    margin-bottom: 20px;
+  }
+  .screens {
+    display: flex;
+    gap: 28px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .screen-col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .screen-label {
+    font-size: 13px;
+    color: #5f5e5a;
+    font-weight: 500;
+  }
+  .phone {
+    width: 280px;
+    background: var(--sky);
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid #d3d1c7;
+  }
+  .phone-bar {
+    padding: 10px 12px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #fff;
+    text-align: center;
+    letter-spacing: 1px;
+  }
+  .phone-body { padding: 16px 14px 16px; }
+
+  .hero { text-align: center; padding: 4px 8px 14px; }
+  .hero .logo {
+    width: 54px; height: 54px; margin: 0 auto 8px;
+    border-radius: 14px; background: var(--cream);
+    border: 2px solid var(--ink);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px;
+  }
+  .hero .app-name { font-size: 16px; font-weight: 600; color: var(--ink); }
+  .hero .app-sub { font-size: 12px; color: var(--ink-soft); margin-top: 2px; }
+
+  .card {
+    background: var(--card);
+    border: 2px solid var(--ink);
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+  .card-cream {
+    background: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 10px;
+    margin-bottom: 10px;
+  }
+  .card-head {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 8px;
+  }
+  .card-head .t { font-size: 13px; font-weight: 600; color: var(--ink); }
+  .card-head .more { font-size: 12px; color: var(--gold); }
+
+  .field-label { font-size: 12px; color: var(--ink); font-weight: 500; margin-bottom: 4px; }
+  .input {
+    border: 2px solid var(--ink); border-radius: 8px;
+    padding: 8px 10px; font-size: 12px; color: #b4b2a9;
+    background: var(--cream); margin-bottom: 10px;
+  }
+  .btn {
+    text-align: center; padding: 10px; border-radius: 8px;
+    color: #fff; font-size: 13px; font-weight: 500; cursor: pointer;
+  }
+  .btn-gold { background: #e8a94a; }
+  .btn-danger { background: #f09595; }
+
+  .tabs {
+    display: flex; border-bottom: 2px solid var(--line); margin-bottom: 12px;
+  }
+  .tab {
+    flex: 1; text-align: center; font-size: 13px; color: var(--muted);
+    padding-bottom: 8px;
+  }
+  .tab.on {
+    color: var(--gold); font-weight: 600;
+    border-bottom: 3px solid var(--gold);
+  }
+  .tip { text-align: center; font-size: 11px; color: var(--muted); margin-top: 8px; }
+  .credits { text-align: center; font-size: 12px; color: #fff; margin-top: 6px; }
+
+  .greet { padding: 2px 2px 10px; }
+  .greet .hi { font-size: 16px; font-weight: 600; color: var(--ink); }
+  .greet .date { font-size: 12px; color: var(--ink-soft); margin-top: 2px; }
+
+  .ai-banner {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--cream); border: 2px solid var(--ink);
+    border-radius: 12px; padding: 10px; margin-bottom: 12px;
+  }
+  .ai-banner .av {
+    width: 42px; height: 42px; border-radius: 10px; background: var(--gold);
+    display: flex; align-items: center; justify-content: center; font-size: 22px;
+  }
+  .ai-banner .info { flex: 1; }
+  .ai-banner .t { font-size: 13px; font-weight: 600; color: var(--ink); }
+  .ai-banner .s { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .exp-bar { height: 6px; background: #e8d9b5; border-radius: 3px; margin-top: 6px; }
+  .exp-fill { height: 6px; background: var(--gold); border-radius: 3px; }
+  .ai-banner .arr { font-size: 18px; color: var(--muted); }
+
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+  .grid-item {
+    text-align: center; padding: 12px 4px; background: var(--cream);
+    border-radius: 10px; border: 1px solid var(--line);
+  }
+  .grid-item .ic { font-size: 22px; }
+  .grid-item .tx { font-size: 12px; color: var(--ink); margin-top: 4px; }
+
+  .list-row {
+    display: flex; justify-content: space-between;
+    font-size: 12px; color: var(--ink-soft); padding: 4px 0;
+  }
+  .list-row .price { color: var(--ink); font-weight: 500; }
+
+  .tabbar {
+    display: flex; background: var(--card); border-top: 2px solid var(--ink);
+  }
+  .tabbar .item { flex: 1; text-align: center; padding: 10px 0; font-size: 13px; color: #7a6f5c; }
+  .tabbar .item.on { color: var(--gold); font-weight: 600; }
+
+  .chat { display: flex; flex-direction: column; gap: 10px; min-height: 380px; }
+  .bubble { max-width: 78%; font-size: 13px; border-radius: 10px; padding: 8px 10px; }
+  .bubble.me { align-self: flex-end; background: var(--gold); color: #fff; }
+  .bubble.ai { align-self: flex-start; background: var(--cream); color: var(--ink); border: 1px solid var(--line); }
+  .bubble.img { align-self: flex-end; background: #e8d9b5; font-size: 12px; color: var(--ink-soft); }
+  .chatbar {
+    display: flex; gap: 8px; padding: 10px 2px; background: var(--card);
+    border-top: 2px solid var(--ink); align-items: center;
+  }
+  .chatbar .in {
+    flex: 1; border: 2px solid var(--ink); border-radius: 16px;
+    padding: 8px 12px; font-size: 12px; color: #b4b2a9; background: var(--cream);
+  }
+  .chatbar .cir {
+    width: 34px; height: 34px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; font-size: 15px;
+  }
+  .chatbar .cir.cam { background: var(--gold); color: #fff; }
+  .chatbar .cir.send { background: var(--ink); color: #fff; }
+
+  .week-tabs { display: flex; gap: 6px; margin-bottom: 12px; }
+  .week {
+    flex: 1; text-align: center; padding: 8px 0; border-radius: 8px;
+    background: var(--cream); border: 1px solid var(--line); font-size: 12px; color: var(--ink);
+  }
+  .week.on { background: var(--gold); color: #fff; }
+  .course {
+    background: var(--cream); border: 2px solid var(--ink); border-radius: 10px;
+    padding: 10px; margin-bottom: 8px;
+  }
+  .course .period { font-size: 13px; font-weight: 600; color: var(--ink); }
+  .course .detail { font-size: 12px; color: var(--ink-soft); margin-top: 2px; }
+  .ocr {
+    text-align: center; padding: 12px; border: 2px dashed var(--gold);
+    border-radius: 10px; font-size: 13px; color: var(--gold);
+  }
+
+  .profile {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--cream); border: 2px solid var(--ink);
+    border-radius: 12px; padding: 12px; margin-bottom: 12px;
+  }
+  .profile .av {
+    width: 46px; height: 46px; border-radius: 50%; background: var(--gold);
+    color: #fff; display: flex; align-items: center; justify-content: center;
+    font-size: 18px; font-weight: 600;
+  }
+  .profile .name { font-size: 15px; font-weight: 600; color: var(--ink); }
+  .profile .meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .profile .edit { font-size: 15px; color: var(--muted); }
+
+  .detail-row {
+    display: flex; justify-content: space-between;
+    font-size: 12px; color: var(--ink); padding: 7px 0;
+  }
+  .section-head { font-size: 13px; font-weight: 600; color: var(--ink); margin: 14px 0 8px; }
+  .goal {
+    background: var(--cream); border: 2px solid var(--ink); border-radius: 10px;
+    padding: 10px; margin-bottom: 8px;
+  }
+  .goal .top { display: flex; justify-content: space-between; font-size: 13px; color: var(--ink); }
+  .goal .top .doing { color: #3b6d11; }
+  .goal .tags { font-size: 11px; color: var(--muted); margin-top: 4px; }
+  .menu { background: var(--cream); border: 2px solid var(--ink); border-radius: 10px; overflow: hidden; }
+  .menu .mi { padding: 10px; font-size: 13px; color: var(--ink); border-bottom: 1px solid var(--line); }
+  .menu .mi:last-child { border-bottom: none; }
+
+  .search-bar { display: flex; gap: 8px; margin-bottom: 10px; }
+  .search-bar .in {
+    flex: 1; border: 2px solid var(--ink); border-radius: 8px;
+    padding: 8px 10px; font-size: 12px; color: #b4b2a9; background: var(--cream);
+  }
+  .search-bar .btn {
+    padding: 8px 14px; font-size: 12px; background: var(--gold); color: #fff;
+    border: none; border-radius: 8px; cursor: pointer;
+  }
+  .canteen-scroll { display: flex; gap: 8px; margin-bottom: 12px; overflow: hidden; }
+  .canteen-tag {
+    padding: 6px 12px; border-radius: 14px; font-size: 12px;
+    background: var(--cream); border: 1px solid var(--line); color: var(--ink); white-space: nowrap;
+  }
+  .canteen-tag.on { background: var(--gold); color: #fff; border-color: var(--gold); }
+  .cuisine-card {
+    display: flex; gap: 10px; background: var(--cream); border: 2px solid var(--ink);
+    border-radius: 10px; padding: 10px; margin-bottom: 10px; align-items: center;
+  }
+  .cuisine-card .img {
+    width: 56px; height: 56px; border-radius: 8px; background: #e8d9b5;
+    display: flex; align-items: center; justify-content: center; font-size: 26px; flex-shrink: 0;
+  }
+  .cuisine-card .body { flex: 1; }
+  .cuisine-card .nm { font-size: 13px; font-weight: 600; color: var(--ink); }
+  .cuisine-card .tg { font-size: 11px; color: var(--muted); margin-top: 3px; }
+  .cuisine-card .ig { font-size: 11px; color: var(--ink-soft); margin-top: 2px; }
+  .cuisine-card .pr { font-size: 14px; font-weight: 600; color: var(--gold); }
+  .gym-card {
+    background: var(--cream); border: 2px solid var(--ink); border-radius: 10px;
+    padding: 10px; margin-bottom: 10px;
+  }
+  .gym-card .nm { font-size: 13px; font-weight: 600; color: var(--ink); }
+  .gym-card .cap { font-size: 11px; color: var(--muted); }
+  .gym-card .loc { font-size: 12px; color: var(--ink-soft); margin-top: 4px; }
+  .gym-card .time { font-size: 12px; color: var(--ink-soft); margin-top: 2px; }
+  .gym-card .top { display: flex; justify-content: space-between; align-items: center; }
+  .task-card {
+    display: flex; align-items: center; gap: 10px; background: var(--cream);
+    border: 2px solid var(--ink); border-radius: 10px; padding: 10px; margin-bottom: 10px;
+  }
+  .task-card .st { font-size: 11px; color: #3b6d11; flex-shrink: 0; }
+  .task-card .body { flex: 1; }
+  .task-card .tt { font-size: 13px; font-weight: 500; color: var(--ink); }
+  .task-card .meta { font-size: 11px; color: var(--muted); margin-top: 3px; }
+  .task-card .act { font-size: 15px; color: var(--muted); }
+  .head-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .date-pick { font-size: 13px; color: var(--ink); font-weight: 500; }
+  .gen-btn {
+    background: var(--gold); color: #fff; border: none; border-radius: 8px;
+    padding: 8px 14px; font-size: 12px; cursor: pointer;
+  }
+  .ai-scene {
+    background: #fff; border-radius: 12px; border: 1px solid #d3d1c7; padding: 20px;
+    margin-bottom: 14px;
+  }
+  .ai-scene .st { font-size: 15px; font-weight: 600; color: #2c2c2a; margin-bottom: 4px; }
+  .ai-scene .sd { font-size: 12px; color: #5f5e5a; margin-bottom: 14px; }
+  .dialog { display: flex; flex-direction: column; gap: 10px; }
+  .dl { max-width: 80%; font-size: 13px; border-radius: 10px; padding: 8px 12px; }
+  .dl.u { align-self: flex-end; background: var(--gold); color: #fff; }
+  .dl.a { align-self: flex-start; background: var(--cream); color: var(--ink); border: 1px solid var(--line); }
+
+  .flow { background: #fff; border-radius: 12px; border: 1px solid #d3d1c7; padding: 20px; }
+  .flow-step { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 14px; }
+  .flow-step .n {
+    width: 26px; height: 26px; border-radius: 50%; background: var(--gold); color: #fff;
+    display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; flex-shrink: 0;
+  }
+  .flow-step .txt { font-size: 13px; color: #444441; }
+  .flow-step .txt b { color: #2c2c2a; }
+
+  @media print {
+    body { background: #fff; padding: 0; }
+    .phone { break-inside: avoid; }
+    .section { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="doc">
+
+  <div class="doc-header">
+    <h1>校园AI助手 · 小程序产品原型</h1>
+    <p>把大学生活，玩成一场养成游戏</p>
+  </div>
+  <div class="doc-meta">像素风校园生活 AI 助手 · 共 7 个核心页面 + 4 大 AI 场景 · 制作人：肖天佐、项雨、毕延鑫</div>
+
+  <!-- 页面地图 -->
+  <div class="section">
+    <div class="section-title">一、页面地图</div>
+    <div class="section-desc">整体信息架构与页面跳转关系</div>
+    <div class="flow">
+      <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:16px;">
+        <span style="background:#eeedfe;color:#3c3489;padding:8px 16px;border-radius:8px;font-size:13px;border:1px solid #a59ee0;">登录页</span>
+        <span style="color:#888780;">→</span>
+        <span style="background:#e6f1fb;color:#0c447c;padding:8px 16px;border-radius:8px;font-size:13px;border:1px solid #9ec3ec;">首页 Home</span>
+        <span style="color:#888780;">→</span>
+        <span style="font-size:12px;color:#5f5e5a;">功能宫格 / 底部 TabBar 分发到各页</span>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <span style="background:#faeeda;color:#633806;padding:7px 14px;border-radius:8px;font-size:12px;border:1px solid #eac77b;">食堂饭菜</span>
+        <span style="background:#faeeda;color:#633806;padding:7px 14px;border-radius:8px;font-size:12px;border:1px solid #eac77b;">健身房/器材</span>
+        <span style="background:#faeeda;color:#633806;padding:7px 14px;border-radius:8px;font-size:12px;border:1px solid #eac77b;">我的课表</span>
+        <span style="background:#faeeda;color:#633806;padding:7px 14px;border-radius:8px;font-size:12px;border:1px solid #eac77b;">我的目标</span>
+        <span style="background:#eaf3de;color:#27500a;padding:7px 14px;border-radius:8px;font-size:12px;border:1px solid #b6dc8f;">每日计划</span>
+        <span style="background:#e1f5ee;color:#085041;padding:7px 14px;border-radius:8px;font-size:12px;border:1px solid #93ddc4;">AI 对话</span>
+        <span style="background:#eeedfe;color:#3c3489;padding:7px 14px;border-radius:8px;font-size:12px;border:1px solid #a59ee0;">我的（个人中心）</span>
+      </div>
+      <div style="font-size:12px;color:#888780;margin-top:14px;">底部 TabBar（3 项）：首页 · 对话 · 我的</div>
+    </div>
+  </div>
+
+  <!-- 登录 + 首页 -->
+  <div class="section">
+    <div class="section-title">二、登录页 & 首页</div>
+    <div class="section-desc">账号/微信双登录；首页聚合问候、AI 伙伴、功能宫格与今日内容</div>
+    <div class="screens">
+
+      <div class="screen-col">
+        <div class="screen-label">登录页</div>
+        <div class="phone">
+          <div class="phone-bar">校园AI助手</div>
+          <div class="phone-body">
+            <div class="hero">
+              <div class="logo">🌐</div>
+              <div class="app-name">校园AI助手</div>
+              <div class="app-sub">把大学生活，玩成一场养成游戏</div>
+            </div>
+            <div class="card">
+              <div class="tabs">
+                <div class="tab on">账号登录</div>
+                <div class="tab">微信登录</div>
+              </div>
+              <div class="field-label">账号</div>
+              <div class="input">请输入用户名</div>
+              <div class="field-label">密码</div>
+              <div class="input">请输入密码</div>
+              <div class="btn btn-gold">登录</div>
+              <div class="tip">测试账号：xiaohua / 123456（学生）</div>
+            </div>
+            <div class="credits">制作人：<br>肖天佐、项雨、毕延鑫</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="screen-col">
+        <div class="screen-label">首页（TabBar 1）</div>
+        <div class="phone">
+          <div class="phone-bar">校园AI助手</div>
+          <div class="phone-body">
+            <div class="greet">
+              <div class="hi">你好，小明 👋</div>
+              <div class="date">2026年11月4日 · 周三</div>
+            </div>
+            <div class="ai-banner">
+              <div class="av">🤖</div>
+              <div class="info">
+                <div class="t">校园 AI 助手</div>
+                <div class="s">点我问吃什么、有哪些课、怎么安排健身</div>
+                <div class="exp-bar"><div class="exp-fill" style="width:60%"></div></div>
+              </div>
+              <div class="arr">›</div>
+            </div>
+            <div class="grid">
+              <div class="grid-item"><div class="ic">🍜</div><div class="tx">食堂饭菜</div></div>
+              <div class="grid-item"><div class="ic">🏋️</div><div class="tx">健身房</div></div>
+              <div class="grid-item"><div class="ic">📅</div><div class="tx">我的课表</div></div>
+              <div class="grid-item"><div class="ic">🎯</div><div class="tx">我的目标</div></div>
+              <div class="grid-item"><div class="ic">📋</div><div class="tx">每日计划</div></div>
+              <div class="grid-item"><div class="ic">💬</div><div class="tx">AI 对话</div></div>
+            </div>
+            <div class="card">
+              <div class="card-head"><span class="t">📋 今日计划</span><span class="more">全部 ›</span></div>
+              <div class="list-row"><span>⭕ 08:00 高数复习</span></div>
+              <div class="list-row"><span>✅ 12:00 食堂午餐</span></div>
+            </div>
+            <div class="card">
+              <div class="card-head"><span class="t">🍽️ 今日推荐</span><span class="more">全部 ›</span></div>
+              <div class="list-row"><span>红烧肉</span><span class="price">¥12</span></div>
+              <div class="list-row"><span>清炒时蔬</span><span class="price">¥6</span></div>
+            </div>
+          </div>
+          <div class="tabbar">
+            <div class="item on">首页</div>
+            <div class="item">对话</div>
+            <div class="item">我的</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 对话 + 课表 + 我的 -->
+  <div class="section">
+    <div class="section-title">三、AI 对话 & 课表 & 个人中心</div>
+    <div class="section-desc">智能问答（支持图片）；课表按星期查看 + 拍照识别；个人档案与目标管理</div>
+    <div class="screens">
+
+      <div class="screen-col">
+        <div class="screen-label">AI 对话页（TabBar 2）</div>
+        <div class="phone">
+          <div class="phone-bar">AI 对话</div>
+          <div class="phone-body">
+            <div class="chat">
+              <div class="bubble me">今天中午有什么好吃的？</div>
+              <div class="bubble ai">帮你查到了这些菜品：<br>🍜 红烧肉 ¥12（一食堂·1号窗）<br>🥬 清炒时蔬 ¥6（一食堂·2号窗）</div>
+              <div class="bubble me">帮我看看这张课表</div>
+              <div class="bubble img">📷 图片已上传</div>
+              <div class="bubble ai">识别到 4 门课，已保存到你的课表 ✅</div>
+            </div>
+            <div class="chatbar">
+              <div class="in">输入问题…</div>
+              <div class="cir cam">📷</div>
+              <div class="cir send">➤</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="screen-col">
+        <div class="screen-label">我的课表页</div>
+        <div class="phone">
+          <div class="phone-bar">我的课表</div>
+          <div class="phone-body">
+            <div class="week-tabs">
+              <div class="week">周一</div>
+              <div class="week on">周二</div>
+              <div class="week">周三</div>
+              <div class="week">…</div>
+            </div>
+            <div class="course">
+              <div class="period">第1-2节 08:00-09:40</div>
+              <div class="detail">高等数学 · 教1-201</div>
+            </div>
+            <div class="course">
+              <div class="period">第3-4节 10:00-11:40</div>
+              <div class="detail">大学英语 · 外语楼302</div>
+            </div>
+            <div class="ocr">📷 拍照识别课表</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="screen-col">
+        <div class="screen-label">我的（TabBar 3）</div>
+        <div class="phone">
+          <div class="phone-bar">我的</div>
+          <div class="phone-body">
+            <div class="profile">
+              <div class="av">明</div>
+              <div class="info">
+                <div class="name">小明同学</div>
+                <div class="meta">学生 · 账号 xiaohua</div>
+              </div>
+              <div class="edit">✏️</div>
+            </div>
+            <div class="card-cream">
+              <div class="detail-row"><span>🏫 大学</span><span>未填写</span></div>
+              <div class="detail-row"><span>📚 专业</span><span>未填写</span></div>
+              <div class="detail-row"><span>💖 喜好</span><span>未填写</span></div>
+            </div>
+            <div class="section-head">🎯 我的目标</div>
+            <div class="goal">
+              <div class="top"><span>期末高数考90分</span><span class="doing">进行中</span></div>
+              <div class="tags">📚 学习 · ⏰ 期末前</div>
+            </div>
+            <div class="goal">
+              <div class="top"><span>减脂3kg</span><span class="doing">进行中</span></div>
+              <div class="tags">🏋️ 健身 · 🎯 3kg</div>
+            </div>
+            <div class="menu">
+              <div class="mi">📋 每日计划</div>
+              <div class="mi">📅 我的课表</div>
+              <div class="mi">🏋️ 健身房与器材</div>
+              <div class="mi">🍜 食堂饭菜</div>
+            </div>
+            <div class="btn btn-danger" style="margin-top:12px;">退出登录</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 功能页 -->
+  <div class="section">
+    <div class="section-title">四、功能页面：菜品 / 健身 / 计划</div>
+    <div class="section-desc">食堂菜品搜索、健身房与器材查询、每日计划（AI 生成）</div>
+    <div class="screens">
+
+      <div class="screen-col">
+        <div class="screen-label">食堂饭菜页</div>
+        <div class="phone">
+          <div class="phone-bar">食堂饭菜</div>
+          <div class="phone-body">
+            <div class="search-bar">
+              <div class="in">搜索菜品 / 食堂 / 原料…</div>
+              <div class="btn">搜索</div>
+            </div>
+            <div class="canteen-scroll">
+              <div class="canteen-tag on">全部</div>
+              <div class="canteen-tag">一食堂</div>
+              <div class="canteen-tag">二食堂</div>
+              <div class="canteen-tag">三食堂</div>
+            </div>
+            <div class="cuisine-card">
+              <div class="img">🍜</div>
+              <div class="body">
+                <div class="nm">红烧肉</div>
+                <div class="tg">一食堂 · 1号窗口</div>
+                <div class="ig">原料：五花肉、冰糖、酱油</div>
+              </div>
+              <div class="pr">¥12</div>
+            </div>
+            <div class="cuisine-card">
+              <div class="img">🥬</div>
+              <div class="body">
+                <div class="nm">清炒时蔬</div>
+                <div class="tg">一食堂 · 2号窗口</div>
+                <div class="ig">原料：时令青菜、蒜末</div>
+              </div>
+              <div class="pr">¥6</div>
+            </div>
+            <div class="cuisine-card">
+              <div class="img">🍗</div>
+              <div class="body">
+                <div class="nm">香煎鸡腿饭</div>
+                <div class="tg">二食堂 · 3号窗口</div>
+                <div class="ig">原料：鸡腿、米饭、时蔬</div>
+              </div>
+              <div class="pr">¥15</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="screen-col">
+        <div class="screen-label">健身房页</div>
+        <div class="phone">
+          <div class="phone-bar">健身房与器材</div>
+          <div class="phone-body">
+            <div class="tabs">
+              <div class="tab on">健身房</div>
+              <div class="tab">健身器材</div>
+            </div>
+            <div class="gym-card">
+              <div class="top"><span class="nm">东区健身房</span><span class="cap">可容纳 80 人</span></div>
+              <div class="loc">📍 东区体育馆 2 楼</div>
+              <div class="time">🕐 06:00 - 22:00</div>
+            </div>
+            <div class="gym-card">
+              <div class="top"><span class="nm">西区健身房</span><span class="cap">可容纳 50 人</span></div>
+              <div class="loc">📍 西区学生活动中心</div>
+              <div class="time">🕐 08:00 - 21:00</div>
+            </div>
+            <div class="gym-card">
+              <div class="top"><span class="nm">杠铃架</span><span class="cap">数量 4</span></div>
+              <div class="loc">🏠 东区健身房</div>
+              <div class="time">型号：奥杆 20kg</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="screen-col">
+        <div class="screen-label">每日计划页</div>
+        <div class="phone">
+          <div class="phone-bar">每日计划</div>
+          <div class="phone-body">
+            <div class="head-bar">
+              <div class="date-pick">📅 2026-11-04 ▾</div>
+              <div class="gen-btn">✨ AI 生成计划</div>
+            </div>
+            <div class="task-card">
+              <div class="st">进行中</div>
+              <div class="body">
+                <div class="tt">高数复习（第1章）</div>
+                <div class="meta">📚 学习 · 🕐 08:00 · ⏱ 1h</div>
+              </div>
+              <div class="act">✓</div>
+            </div>
+            <div class="task-card">
+              <div class="st">已完成</div>
+              <div class="body">
+                <div class="tt">健身房胸背训练</div>
+                <div class="meta">🏋️ 健身 · 🕐 18:00 · ⏱ 1.5h</div>
+              </div>
+              <div class="act">↺</div>
+            </div>
+            <div class="task-card">
+              <div class="st">进行中</div>
+              <div class="body">
+                <div class="tt">背单词 30 个</div>
+                <div class="meta">📚 学习 · 🕐 21:00 · ⏱ 30min</div>
+              </div>
+              <div class="act">✓</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- AI 能力场景 -->
+  <div class="section">
+    <div class="section-title">五、AI 智能场景</div>
+    <div class="section-desc">基于大模型的四大核心能力：制定目标、生成计划、识别食物热量、提供健身建议</div>
+
+    <div class="ai-scene">
+      <div class="st">场景 1 · 与 AI 对话制定目标</div>
+      <div class="sd">在「我的」或「对话」页用自然语言立目标，AI 确认信息后自动保存</div>
+      <div class="dialog">
+        <div class="dl u">我想这学期减脂 3 公斤</div>
+        <div class="dl a">好的！帮你记录目标：<br>🏋️ 类型：健身<br>🎯 期望：减脂 3kg<br>⏰ 截止：本学期末<br>确认后我就保存，对吗？</div>
+        <div class="dl u">确认</div>
+        <div class="dl a">✅ 目标已保存，随时在「我的」里查看，需要的话我可以帮你拆解成每日计划。</div>
+      </div>
+    </div>
+
+    <div class="ai-scene">
+      <div class="st">场景 2 · AI 生成今日计划</div>
+      <div class="sd">结合课表与目标，避开上课时间，自动排出一份具体到时间段的任务清单</div>
+      <div class="dialog">
+        <div class="dl u">帮我安排今天的学习和健身计划</div>
+        <div class="dl a">已根据你的课表（上午有课）和目标，排好今日计划：<br>1. 12:00 食堂午餐<br>2. 15:00 高数复习 1h<br>3. 18:00 健身房胸背训练 1.5h<br>4. 21:00 背单词 30min</div>
+        <div class="dl a">已保存到「每日计划」，点击即可勾选完成 ✅</div>
+      </div>
+    </div>
+
+    <div class="ai-scene">
+      <div class="st">场景 3 · 拍照识别食物热量</div>
+      <div class="sd">上传食物照片，AI 识别食物种类与份量，自动估算热量与营养成分</div>
+      <div class="dialog">
+        <div class="dl u">帮我看看这顿饭有多少热量</div>
+        <div class="dl img" style="align-self:flex-end;background:#e8d9b5;font-size:12px;color:var(--ink-soft);">📷 食物照片已上传</div>
+        <div class="dl a">识别到 3 样食物：<br>🍚 米饭 200g · 约 232 千卡<br>🍗 鸡腿 120g · 约 216 千卡<br>🥬 炒青菜 100g · 约 35 千卡<br>🔥 合计约 483 千卡</div>
+      </div>
+    </div>
+
+    <div class="ai-scene">
+      <div class="st">场景 4 · 提供健身建议</div>
+      <div class="sd">针对训练部位或目标，推荐科学运动项目、目标肌肉与动作要领</div>
+      <div class="dialog">
+        <div class="dl u">想练胸肌，有什么推荐的动作？</div>
+        <div class="dl a">推荐这几个动作：<br>🏋️ 杠铃卧推 —— 目标：胸大肌<br>🏋️ 哑铃飞鸟 —— 目标：胸大肌内侧<br>🏋️ 俯卧撑 —— 目标：胸大肌、肱三头肌<br>需要看某个动作的详细要领吗？</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 关键流程 -->
+  <div class="section">
+    <div class="section-title">六、关键流程：拍照识别课表</div>
+    <div class="section-desc">学生上传课表照片 → 视觉模型 OCR → 确认 → 保存到我的课表</div>
+    <div class="flow">
+      <div class="flow-step"><div class="n">1</div><div class="txt"><b>上传照片</b> —— 在课表页点击「拍照识别课表」，拍照或从相册选择</div></div>
+      <div class="flow-step"><div class="n">2</div><div class="txt"><b>AI 解析</b> —— 后端异步调用视觉模型，识别星期、节次、开始/结束时间、课程名、地点</div></div>
+      <div class="flow-step"><div class="n">3</div><div class="txt"><b>确认结果</b> —— 前端轮询识别进度，展示识别出的课程列表，学生可编辑修正</div></div>
+      <div class="flow-step"><div class="n">4</div><div class="txt"><b>保存课表</b> —— 确认后批量保存，自动去重排课冲突，同步到「我的课表」</div></div>
+    </div>
+  </div>
+
+  <div class="doc-meta" style="margin-top:20px;">— 校园AI助手 产品原型 · 仅供分享与评审使用 —</div>
+
+</div>
+</body>
+</html>
