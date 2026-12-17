@@ -1,0 +1,97 @@
+<template>
+  <div class="login-container">
+    <div class="login-box">
+      <h1 style="text-align: center; font-size: 30px">用户登入</h1>
+      <div style="margin-top: 5px; margin-bottom: 30px">将大学生活变成一场养成游戏</div>
+      <el-form :model="form" label-width="auto" style="max-width: 600px">
+        <el-form-item label="账号">
+          <el-input
+            size="large"
+            v-model="form.username"
+            placeholder="Please enter your username"
+            prefix-icon="User"
+          />
+        </el-form-item>
+        <el-form-item label="密码">
+          <el-input
+            show-password
+            type="password"
+            size="large"
+            v-model="form.password"
+            placeholder="Please enter your password"
+            :prefix-icon="Lock"
+          />
+        </el-form-item>
+        <div>
+          <el-button
+            type="primary"
+            size="large"
+            style="width: 100%; margin-top: 18px"
+            @click="login"
+            :loading="loadingvalue"
+            >登入</el-button
+          >
+          <div style="margin-top: 10px; text-align: right">
+            没有账号？
+            <router-link style="color: var(--el-color-primary)" type="primary" to="/register"
+              >注册</router-link
+            >
+          </div>
+        </div>
+      </el-form>
+    </div>
+  </div>
+</template>
+
+<script setup>
+import { reactive, ref } from 'vue'
+import { useRouter } from 'vue-router'
+import { User, Lock } from '@element-plus/icons-vue'
+import { ElMessage } from 'element-plus'
+import { loginApi } from '@/api/auth'
+import { useUser } from '@/utils/user'
+const { saveLoginData } = useUser()
+
+const router = useRouter()
+
+const form = reactive({
+  username: '',
+  password: ''
+})
+
+const loadingvalue = ref(false)
+
+const login = async () => {
+  loadingvalue.value = true
+  try {
+    const res = await loginApi(form)
+    if (res.code === 200) {
+      saveLoginData(res.data)
+      ElMessage.success('Login successful')
+      await router.push('/manager/home')
+    } else {
+      ElMessage.error(res.message || 'Login failed')
+    }
+  } catch (e) {
+    ElMessage.error('Network error, please try again')
+  } finally {
+    loadingvalue.value = false
+  }
+}
+</script>
+
+<style scoped>
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+.login-box {
+  width: 380px;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  padding: 30px;
+  text-align: center;
+}
+</style>
