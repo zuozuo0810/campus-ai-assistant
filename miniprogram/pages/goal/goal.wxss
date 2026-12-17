@@ -1,0 +1,93 @@
+.add-card {
+  background: #f8f0dc;
+}
+
+.field {
+  margin-bottom: 20rpx;
+}
+
+.input {
+  width: 100%;
+  box-sizing: border-box;
+  border: 3rpx solid #3e3226;
+  border-radius: 14rpx;
+  padding: 18rpx;
+  font-size: 28rpx;
+  background: #fffdf4;
+  color: #3e3226;
+}
+
+.type-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin-bottom: 20rpx;
+}
+
+.type-tag {
+  padding: 10rpx 24rpx;
+  border: 3rpx solid #3e3226;
+  border-radius: 12rpx;
+  font-size: 26rpx;
+  color: #3e3226;
+  background: #fffdf4;
+  font-weight: 600;
+}
+
+.type-tag.on {
+  background: #f5c542;
+  color: #3e3226;
+  font-weight: 800;
+  box-shadow: 0 3rpx 0 #3e3226;
+}
+
+.add-btn {
+  width: 100%;
+}
+
+.goal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.goal-title {
+  font-size: 32rpx;
+  font-weight: 800;
+  color: #3e3226;
+}
+
+.goal-status {
+  font-size: 24rpx;
+  color: #4ca050;
+  font-weight: 800;
+}
+
+.goal-meta {
+  margin-bottom: 16rpx;
+}
+
+.goal-actions {
+  display: flex;
+  gap: 16rpx;
+}
+
+.goal-btn {
+  flex: 1;
+  text-align: center;
+  padding: 14rpx;
+  border: 3rpx solid #3e3226;
+  border-radius: 12rpx;
+  font-size: 26rpx;
+  color: #2c4a1e;
+  font-weight: 700;
+  background: #fffdf4;
+  box-shadow: 0 3rpx 0 #3e3226;
+}
+
+.goal-btn.danger {
+  border-color: #b8493f;
+  color: #b8493f;
+  flex: 0 0 120rpx;
+}

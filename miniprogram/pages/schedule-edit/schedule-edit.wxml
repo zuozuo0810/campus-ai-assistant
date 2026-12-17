@@ -1,0 +1,92 @@
+<image class="bg-layer" src="/images/bg-sky.png" mode="aspectFill" />
+<view class="container page-content">
+  <!-- 顶部两个 Tab：手动录入 / 拍照识别（AI 关闭时隐藏拍照识别） -->
+  <view class="mode-tabs">
+    <view class="mode-tab {{mode === 'manual' ? 'on' : ''}}" data-mode="manual" bindtap="switchMode">✏️ 手动录入</view>
+    <view class="mode-tab {{mode === 'camera' ? 'on' : ''}}" data-mode="camera" bindtap="switchMode" wx:if="{{aiEnabled}}">📷 拍照识别</view>
+  </view>
+
+  <!-- ============ 手动录入 ============ -->
+  <block wx:if="{{mode === 'manual'}}">
+    <view class="card add-card">
+      <view class="card-head">
+        <view class="title">{{editId ? '✏️ 编辑课程' : '➕ 添加课程'}}</view>
+      </view>
+
+      <view class="field-label">星期</view>
+      <view class="week-row">
+        <view class="week-tag {{form.weekday === item.value ? 'on' : ''}}"
+              wx:for="{{weekOptions}}" wx:key="value"
+              data-value="{{item.value}}" bindtap="pickWeekday">{{item.label}}</view>
+      </view>
+
+      <view class="field-label">节次</view>
+      <view class="field">
+        <input class="input" placeholder="如：第1-2节 / 第3-4节" value="{{form.period}}" bindinput="onPeriodInput" />
+      </view>
+
+      <view class="field-label">开始时间</view>
+      <view class="field">
+        <input class="input" placeholder="如：08:00 / 14:00（选填）" value="{{form.start_time}}" bindinput="onTimeInput" />
+      </view>
+
+      <view class="field-label">结束时间</view>
+      <view class="field">
+        <input class="input" placeholder="如：09:40 / 15:40（选填）" value="{{form.end_time}}" bindinput="onEndTimeInput" />
+      </view>
+
+      <view class="field-label">课程名称</view>
+      <view class="field">
+        <input class="input" placeholder="如：高等数学" value="{{form.course_name}}" bindinput="onCourseInput" />
+      </view>
+
+      <view class="field-label">上课地点</view>
+      <view class="field">
+        <input class="input" placeholder="如：教1-201（选填）" value="{{form.location}}" bindinput="onLocationInput" />
+      </view>
+
+      <button class="btn-gold add-btn" bindtap="onAdd">{{editId ? '保存修改' : '保存课程'}}</button>
+    </view>
+  </block>
+
+  <!-- ============ 拍照识别 ============ -->
+  <block wx:if="{{mode === 'camera'}}">
+    <view class="card">
+      <view class="card-head">
+        <view class="title">📷 拍下你的课表</view>
+      </view>
+      <view class="tip">上传课表截图，AI 会自动识别出课程，确认后一键保存。</view>
+
+      <view class="preview-box" bindtap="chooseImage">
+        <image wx:if="{{imagePath}}" class="preview-img" src="{{imagePath}}" mode="aspectFit" />
+        <view wx:else class="preview-placeholder">点击拍照 / 从相册选择</view>
+      </view>
+
+      <button class="btn-gold add-btn" wx:if="{{imagePath}}" bindtap="onRecognize" loading="{{recognizing}}">
+        {{recognizing ? '识别中…' : '开始识别'}}
+      </button>
+    </view>
+
+    <!-- 识别结果确认 -->
+    <block wx:if="{{parsedItems.length > 0}}">
+      <view class="card">
+        <view class="card-head">
+          <view class="title">✅ 识别出 {{parsedItems.length}} 门课程</view>
+        </view>
+        <view class="parsed-item" wx:for="{{parsedItems}}" wx:key="index">
+          <view class="parsed-row">
+            <text class="parsed-name">{{item.course_name}}</text>
+            <text class="parsed-remove" data-index="{{index}}" bindtap="removeParsed">✕</text>
+          </view>
+          <view class="parsed-meta">
+            <text class="tag">{{item.weekday_text}}</text>
+            <text class="tag">{{item.period}}</text>
+            <text class="tag" wx:if="{{item.start_time}}">{{item.start_time}}{{item.end_time ? '-' + item.end_time : ' 开始'}}</text>
+            <text class="tag" wx:if="{{item.location}}">📍 {{item.location}}</text>
+          </view>
+        </view>
+        <button class="btn-gold add-btn" bindtap="onSaveParsed">一键保存到我的课表</button>
+      </view>
+    </block>
+  </block>
+</view>

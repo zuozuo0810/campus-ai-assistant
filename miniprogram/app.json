@@ -1,0 +1,43 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/home/home",
+    "pages/chat/chat",
+    "pages/cuisine/cuisine",
+    "pages/fitness/fitness",
+    "pages/schedule/schedule",
+    "pages/schedule-edit/schedule-edit",
+    "pages/goal/goal",
+    "pages/plan/plan",
+    "pages/mine/mine"
+  ],
+  "window": {
+    "navigationBarTitleText": "校园AI助手",
+    "navigationBarBackgroundColor": "#a8c8e8",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#a8c8e8",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#7a6f5c",
+    "selectedColor": "#d98e2b",
+    "backgroundColor": "#f8f0dc",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/chat/chat",
+        "text": "对话"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

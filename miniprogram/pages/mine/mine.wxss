@@ -1,0 +1,319 @@
+.profile-card {
+  display: flex;
+  align-items: center;
+  background: linear-gradient(135deg, #7bbf5a, #a7d982);
+  border: 4rpx solid #3e3226;
+  border-radius: 20rpx;
+  box-shadow: 0 6rpx 0 #3e3226;
+  padding: 40rpx 32rpx;
+  margin-bottom: 28rpx;
+  position: relative;
+  overflow: hidden;
+}
+
+/* 档案卡右上角像素星星 */
+.profile-card::before {
+  content: '';
+  position: absolute;
+  top: 12rpx;
+  right: 16rpx;
+  width: 40rpx;
+  height: 40rpx;
+  pointer-events: none;
+  opacity: 0.9;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cg fill='%23f5c542'%3E%3Crect x='16' y='0' width='8' height='8'/%3E%3Crect x='16' y='32' width='8' height='8'/%3E%3Crect x='0' y='16' width='8' height='8'/%3E%3Crect x='32' y='16' width='8' height='8'/%3E%3Crect x='8' y='8' width='8' height='8'/%3E%3Crect x='24' y='8' width='8' height='8'/%3E%3Crect x='8' y='24' width='8' height='8'/%3E%3Crect x='24' y='24' width='8' height='8'/%3E%3Crect x='16' y='16' width='8' height='8'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 40rpx 40rpx;
+  background-repeat: no-repeat;
+}
+
+.avatar {
+  width: 120rpx;
+  height: 120rpx;
+  background: #fffdf4;
+  border: 4rpx solid #3e3226;
+  border-radius: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 56rpx;
+  font-weight: 800;
+  color: #d98e2b;
+  margin-right: 24rpx;
+  flex-shrink: 0;
+  box-shadow: 0 4rpx 0 #3e3226;
+}
+
+.profile-info {
+  flex: 1;
+}
+
+.name {
+  font-size: 40rpx;
+  font-weight: 800;
+  color: #2c4a1e;
+  margin-bottom: 8rpx;
+}
+
+.meta {
+  font-size: 24rpx;
+  color: #2c4a1e;
+  font-weight: 600;
+}
+
+.edit-btn {
+  position: absolute;
+  top: 20rpx;
+  right: 20rpx;
+  width: 64rpx;
+  height: 64rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30rpx;
+  background: #fffdf4;
+  border: 3rpx solid #3e3226;
+  border-radius: 14rpx;
+  box-shadow: 0 3rpx 0 #3e3226;
+}
+
+/* ============ 档案详情 ============ */
+.profile-detail {
+  background: #fffdf4;
+}
+
+.detail-row {
+  display: flex;
+  padding: 14rpx 0;
+  border-bottom: 3rpx dashed #d8c9a3;
+  align-items: flex-start;
+}
+
+.detail-row:last-child {
+  border-bottom: none;
+}
+
+.detail-label {
+  flex: 0 0 140rpx;
+  font-size: 26rpx;
+  font-weight: 800;
+  color: #5a4632;
+}
+
+.detail-value {
+  flex: 1;
+  font-size: 26rpx;
+  color: #3e3226;
+  word-break: break-all;
+}
+
+.profile-form {
+  background: #f8f0dc;
+}
+
+.textarea {
+  min-height: 100rpx;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* 菜单 */
+.menu-list {
+  background: #f8f0dc;
+  border: 4rpx solid #3e3226;
+  border-radius: 20rpx;
+  box-shadow: 0 6rpx 0 #3e3226;
+  margin-bottom: 28rpx;
+  overflow: hidden;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  padding: 28rpx 24rpx;
+  border-bottom: 3rpx dashed #d8c9a3;
+}
+
+.menu-item:last-child {
+  border-bottom: none;
+}
+
+.menu-icon {
+  font-size: 40rpx;
+  margin-right: 20rpx;
+}
+
+.menu-text {
+  flex: 1;
+  font-size: 28rpx;
+  color: #3e3226;
+  font-weight: 700;
+}
+
+.menu-arrow {
+  font-size: 40rpx;
+  color: #c0b8a8;
+}
+
+/* ============ 目标模块 ============ */
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 8rpx 0 16rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: 800;
+  color: #3e3226;
+  text-shadow: 2rpx 2rpx 0 #fff;
+}
+
+.section-ops {
+  display: flex;
+  gap: 12rpx;
+}
+
+.section-op {
+  font-size: 24rpx;
+  color: #2c4a1e;
+  padding: 8rpx 18rpx;
+  border: 3rpx solid #3e3226;
+  border-radius: 12rpx;
+  font-weight: 700;
+  background: #7bbf5a;
+  box-shadow: 0 3rpx 0 #3e3226;
+}
+
+.section-op.primary {
+  background: #f5c542;
+  color: #3e3226;
+  font-weight: 800;
+}
+
+.goal-form {
+  background: #f8f0dc;
+}
+
+.close {
+  font-size: 32rpx;
+  color: #8a7f6a;
+  padding: 0 8rpx;
+  font-weight: 700;
+}
+
+.field {
+  margin-bottom: 20rpx;
+}
+
+.input {
+  width: 100%;
+  box-sizing: border-box;
+  border: 3rpx solid #3e3226;
+  border-radius: 14rpx;
+  padding: 18rpx;
+  font-size: 28rpx;
+  background: #fffdf4;
+  color: #3e3226;
+}
+
+.type-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin-bottom: 20rpx;
+}
+
+.type-tag {
+  padding: 10rpx 24rpx;
+  border: 3rpx solid #3e3226;
+  border-radius: 12rpx;
+  font-size: 26rpx;
+  color: #3e3226;
+  background: #fffdf4;
+  font-weight: 600;
+}
+
+.type-tag.on {
+  background: #f5c542;
+  color: #3e3226;
+  font-weight: 800;
+  box-shadow: 0 3rpx 0 #3e3226;
+}
+
+.add-btn {
+  width: 100%;
+}
+
+.goal-card {
+  background: #f8f0dc;
+}
+
+.goal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.goal-title {
+  font-size: 32rpx;
+  font-weight: 800;
+  color: #3e3226;
+}
+
+.goal-title.done-text {
+  color: #9a8f7a;
+  text-decoration: line-through;
+}
+
+.goal-status {
+  font-size: 24rpx;
+  color: #4ca050;
+  font-weight: 800;
+}
+
+.goal-meta {
+  margin-bottom: 16rpx;
+}
+
+.goal-actions {
+  display: flex;
+  gap: 12rpx;
+}
+
+.goal-btn {
+  flex: 1;
+  text-align: center;
+  padding: 12rpx;
+  border: 3rpx solid #3e3226;
+  border-radius: 12rpx;
+  font-size: 24rpx;
+  color: #2c4a1e;
+  font-weight: 700;
+  background: #fffdf4;
+  box-shadow: 0 3rpx 0 #3e3226;
+}
+
+.goal-btn.primary {
+  background: #7bbf5a;
+  color: #2c4a1e;
+}
+
+.goal-btn.danger {
+  border-color: #b8493f;
+  color: #b8493f;
+  flex: 0 0 110rpx;
+}
+
+/* 退出 */
+.logout-btn {
+  width: 100%;
+  background: #f8f0dc;
+  color: #b8493f;
+  font-size: 28rpx;
+  font-weight: 700;
+  border: 3rpx dashed #b8493f;
+  border-radius: 16rpx;
+  padding: 20rpx;
+}

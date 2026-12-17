@@ -1,0 +1,169 @@
+/* 全局样式 —— 校园AI助手（像素复古游戏风） */
+page {
+  color: #3e3226;
+  font-size: 28rpx;
+  line-height: 1.6;
+  /* 生动像素风背景图：天空云朵+草地场景 */
+  background-color: #a8c8e8;
+  background-image: url("/images/bg-sky.png");
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+  /* 像素游戏配色变量 */
+  --ink: #3e3226;          /* 深棕描边 */
+  --ink-soft: #5a4632;     /* 次级描边 */
+  --paper: #f8f0dc;        /* 羊皮纸卡片底 */
+  --paper-hi: #fffdf4;     /* 卡片高光 */
+  --gold: #f5c542;         /* 明黄 */
+  --gold-deep: #d98e2b;    /* 暖橙 */
+  --green: #7bbf5a;        /* 果冻绿 */
+  --green-deep: #4ca050;   /* 深绿 */
+  --blue: #5aa9e6;         /* 天蓝 */
+  --sky: #a8c8e8;
+  --muted: #8a7f6a;        /* 浅褐 */
+  --pink: #f0a6b8;
+}
+
+/* 通用卡片 —— 羊皮纸 + 粗描边 + 硬阴影 + 四角藤蔓花饰 */
+.card {
+  background: var(--paper);
+  border: 4rpx solid var(--ink);
+  border-radius: 20rpx;
+  box-shadow: 0 6rpx 0 var(--ink);
+  padding: 28rpx;
+  margin-bottom: 28rpx;
+  position: relative;
+}
+
+/* 卡片四角藤蔓小花装饰 */
+.card::before,
+.card::after {
+  content: '';
+  position: absolute;
+  width: 44rpx;
+  height: 44rpx;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-size: 44rpx 44rpx;
+  opacity: 0.9;
+}
+
+/* 左上角 + 右下角：藤蔓 + 黄色小花 */
+.card::before {
+  top: -8rpx;
+  left: -8rpx;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cg%3E%3Crect x='0' y='8' width='16' height='6' fill='%234ca050'/%3E%3Crect x='10' y='2' width='6' height='14' fill='%234ca050'/%3E%3Crect x='8' y='16' width='14' height='6' fill='%237bbf5a'/%3E%3Crect x='6' y='22' width='8' height='6' fill='%237bbf5a'/%3E%3Crect x='20' y='20' width='6' height='6' fill='%23f5c542'/%3E%3Crect x='22' y='14' width='6' height='6' fill='%23f5c542'/%3E%3Crect x='26' y='16' width='6' height='6' fill='%23f5c542'/%3E%3Crect x='20' y='26' width='6' height='6' fill='%23f5c542'/%3E%3Crect x='26' y='24' width='6' height='6' fill='%23ffffff'/%3E%3Crect x='32' y='22' width='6' height='6' fill='%23ffffff'/%3E%3C/g%3E%3C/svg%3E");
+  transform: rotate(0deg);
+}
+
+/* 右上角 + 左下角（用 after + 旋转）：粉色小花 */
+.card::after {
+  bottom: -8rpx;
+  right: -8rpx;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cg%3E%3Crect x='0' y='8' width='16' height='6' fill='%234ca050'/%3E%3Crect x='10' y='2' width='6' height='14' fill='%234ca050'/%3E%3Crect x='8' y='16' width='14' height='6' fill='%237bbf5a'/%3E%3Crect x='6' y='22' width='8' height='6' fill='%237bbf5a'/%3E%3Crect x='20' y='20' width='6' height='6' fill='%23f0a6b8'/%3E%3Crect x='22' y='14' width='6' height='6' fill='%23f0a6b8'/%3E%3Crect x='26' y='16' width='6' height='6' fill='%23f0a6b8'/%3E%3Crect x='20' y='26' width='6' height='6' fill='%23f0a6b8'/%3E%3Crect x='26' y='24' width='6' height='6' fill='%23ffffff'/%3E%3Crect x='32' y='22' width='6' height='6' fill='%23ffffff'/%3E%3C/g%3E%3C/svg%3E");
+  transform: rotate(180deg);
+}
+
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+  border-bottom: 3rpx dashed #d8c9a3;
+  padding-bottom: 14rpx;
+}
+
+.card-head .title {
+  font-size: 32rpx;
+  font-weight: 800;
+}
+
+/* 主按钮 —— 黄色果冻 */
+.btn-gold {
+  background: var(--gold);
+  color: #3e3226;
+  font-weight: 800;
+  border: 4rpx solid var(--ink);
+  border-radius: 16rpx;
+  box-shadow: 0 5rpx 0 var(--ink);
+  padding: 20rpx;
+  text-align: center;
+  font-size: 30rpx;
+}
+
+.btn-gold:active {
+  transform: translateY(3rpx);
+  box-shadow: 0 2rpx 0 var(--ink);
+}
+
+/* 绿色按钮 */
+.btn-green {
+  background: var(--green);
+  color: #2c4a1e;
+  font-weight: 800;
+  border: 4rpx solid var(--ink);
+  border-radius: 16rpx;
+  box-shadow: 0 5rpx 0 var(--ink);
+  padding: 20rpx;
+  text-align: center;
+  font-size: 30rpx;
+}
+
+.btn-green:active {
+  transform: translateY(3rpx);
+  box-shadow: 0 2rpx 0 var(--ink);
+}
+
+.btn-ghost {
+  background: var(--paper);
+  color: var(--muted);
+  border: 3rpx dashed var(--ink-soft);
+  border-radius: 16rpx;
+  padding: 18rpx;
+  text-align: center;
+  font-size: 28rpx;
+}
+
+/* 标签 —— 游戏物品标签 */
+.tag {
+  display: inline-block;
+  padding: 4rpx 18rpx;
+  border-radius: 10rpx;
+  font-size: 22rpx;
+  font-weight: 700;
+  border: 3rpx solid var(--ink);
+  background: var(--gold);
+  color: #3e3226;
+  margin-right: 12rpx;
+  margin-bottom: 8rpx;
+}
+
+.empty {
+  color: var(--muted);
+  text-align: center;
+  padding: 30rpx 0;
+  font-size: 26rpx;
+}
+
+/* 通用布局 */
+.container {
+  padding: 24rpx;
+  padding-bottom: 40rpx;
+}
+
+/* 全屏背景图铺底层 —— 固定定位，所有页面统一使用 */
+.bg-layer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* 页面内容层 —— 需盖在背景层之上 */
+.page-content {
+  position: relative;
+  z-index: 1;
+}

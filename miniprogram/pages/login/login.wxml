@@ -1,0 +1,45 @@
+<image class="bg-layer" src="/images/bg-sky.png" mode="aspectFill" />
+<view class="login-page page-content">
+  <view class="hero">
+    <view class="logo-wrap">
+      <view class="logo">🌐</view>
+    </view>
+    <view class="title">校园AI助手</view>
+    <view class="subtitle">把大学生活，玩成一场养成游戏</view>
+  </view>
+
+  <view class="login-card">
+    <view class="tabs">
+      <view class="tab {{mode === 'wechat' ? 'on' : ''}}" bindtap="setMode" data-mode="wechat">微信登录</view>
+      <view class="tab {{mode === 'password' ? 'on' : ''}}" bindtap="setMode" data-mode="password">账号登录</view>
+    </view>
+
+    <!-- 微信一键登录 -->
+    <block wx:if="{{mode === 'wechat'}}">
+      <view class="wx-tip">使用微信一键登录，自动创建学生账号</view>
+      <button class="btn-gold login-btn" bindtap="onWechatLogin" loading="{{loading}}">微信一键登录</button>
+    </block>
+
+    <!-- 账号密码登录 -->
+    <block wx:else>
+      <view class="field">
+        <view class="label">账号</view>
+        <input class="input" placeholder="请输入用户名" value="{{username}}" bindinput="onUserInput" />
+      </view>
+      <view class="field">
+        <view class="label">密码</view>
+        <view class="input-wrap">
+          <input class="input input-with-eye" password="{{!showPassword}}" placeholder="请输入密码" value="{{password}}" bindinput="onPassInput" />
+          <view class="eye-btn" bindtap="togglePassword">{{showPassword ? '🙈' : '👀'}}</view>
+        </view>
+      </view>
+      <button class="btn-gold login-btn" bindtap="onPasswordLogin" loading="{{loading}}">登录</button>
+      <view class="tip">测试账号：xiaohua / 123456（学生）</view>
+    </block>
+  </view>
+
+  <view class="credits">
+    <view>制作人：</view>
+    <view>肖天佐、项雨、毕延鑫</view>
+  </view>
+</view>

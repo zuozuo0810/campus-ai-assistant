@@ -1,0 +1,142 @@
+<image class="bg-layer" src="/images/bg-sky.png" mode="aspectFill" />
+<view class="container page-content">
+  <!-- 个人档案 -->
+  <view class="profile-card">
+    <view class="avatar">{{avatarText}}</view>
+    <view class="profile-info">
+      <view class="name">{{user.name || '同学'}}</view>
+      <view class="meta">账号：{{user.username || '-'}}</view>
+      <view class="meta">身份：{{roleText}}</view>
+    </view>
+    <view class="edit-btn" bindtap="openProfileForm">✏️</view>
+  </view>
+
+  <!-- 档案详情：大学 / 专业 / 自我介绍 / 喜好 / 爱好 -->
+  <view class="card profile-detail">
+    <view class="detail-row">
+      <view class="detail-label">🏫 大学</view>
+      <view class="detail-value">{{user.university || '未填写'}}</view>
+    </view>
+    <view class="detail-row">
+      <view class="detail-label">📚 专业</view>
+      <view class="detail-value">{{user.major || '未填写'}}</view>
+    </view>
+    <view class="detail-row">
+      <view class="detail-label">💬 介绍</view>
+      <view class="detail-value">{{user.bio || '未填写'}}</view>
+    </view>
+    <view class="detail-row">
+      <view class="detail-label">💖 喜好</view>
+      <view class="detail-value">{{user.interests || '未填写'}}</view>
+    </view>
+    <view class="detail-row">
+      <view class="detail-label">🎨 爱好</view>
+      <view class="detail-value">{{user.hobbies || '未填写'}}</view>
+    </view>
+  </view>
+
+  <!-- 编辑档案表单 -->
+  <view class="card profile-form" wx:if="{{showProfileForm}}">
+    <view class="card-head">
+      <view class="title">✏️ 编辑资料</view>
+      <view class="close" bindtap="closeProfileForm">✕</view>
+    </view>
+    <view class="field">
+      <input class="input" placeholder="大学，如：清华大学" value="{{profileForm.university}}" bindinput="onPfUniversity" />
+    </view>
+    <view class="field">
+      <input class="input" placeholder="专业，如：计算机科学与技术" value="{{profileForm.major}}" bindinput="onPfMajor" />
+    </view>
+    <view class="field">
+      <textarea class="input textarea" placeholder="自我介绍，如：热爱编程的大二学生" value="{{profileForm.bio}}" bindinput="onPfBio" auto-height maxlength="200"></textarea>
+    </view>
+    <view class="field">
+      <input class="input" placeholder="喜好，如：喝奶茶、打篮球" value="{{profileForm.interests}}" bindinput="onPfInterests" />
+    </view>
+    <view class="field">
+      <input class="input" placeholder="爱好，如：摄影、看动漫" value="{{profileForm.hobbies}}" bindinput="onPfHobbies" />
+    </view>
+    <button class="btn-gold add-btn" bindtap="submitProfile">保存资料</button>
+  </view>
+
+  <!-- ============ 我的目标 ============ -->
+  <view class="section-head">
+    <view class="section-title">🎯 我的目标</view>
+    <view class="section-ops">
+      <view class="section-op" bindtap="chatForGoal" wx:if="{{aiEnabled}}">🤖 与AI制定</view>
+      <view class="section-op primary" bindtap="openAddGoal">＋ 添加</view>
+    </view>
+  </view>
+
+  <!-- 目标表单（新增/编辑） -->
+  <view class="card goal-form" wx:if="{{showGoalForm}}">
+    <view class="card-head">
+      <view class="title">{{editGoalId ? '✏️ 编辑目标' : '➕ 新增目标'}}</view>
+      <view class="close" bindtap="closeGoalForm">✕</view>
+    </view>
+    <view class="field">
+      <input class="input" placeholder="目标标题，如：期末高数考90分" value="{{goalForm.title}}" bindinput="onGoalTitleInput" />
+    </view>
+    <view class="type-row">
+      <view class="type-tag {{goalForm.type === 'study' ? 'on' : ''}}" data-type="study" bindtap="setGoalType">📚 学习</view>
+      <view class="type-tag {{goalForm.type === 'fitness' ? 'on' : ''}}" data-type="fitness" bindtap="setGoalType">🏋️ 健身</view>
+      <view class="type-tag {{goalForm.type === 'diet' ? 'on' : ''}}" data-type="diet" bindtap="setGoalType">🍜 饮食</view>
+      <view class="type-tag {{goalForm.type === 'other' ? 'on' : ''}}" data-type="other" bindtap="setGoalType">✨ 其他</view>
+    </view>
+    <view class="field">
+      <input class="input" placeholder="期望值（如：90分 / 减脂3kg）" value="{{goalForm.target_value}}" bindinput="onGoalTargetInput" />
+    </view>
+    <view class="field">
+      <input class="input" placeholder="截止时间（如：期末前 / 一个月后）" value="{{goalForm.deadline}}" bindinput="onGoalDeadlineInput" />
+    </view>
+    <button class="btn-gold add-btn" bindtap="submitGoal">{{editGoalId ? '保存修改' : '添加目标'}}</button>
+  </view>
+
+  <!-- 目标列表 -->
+  <view class="card goal-card" wx:for="{{goals}}" wx:key="id">
+    <view class="goal-head">
+      <view class="goal-title {{item.status === 2 ? 'done-text' : ''}}">{{item.title}}</view>
+      <view class="goal-status" data-id="{{item.id}}" data-status="{{item.status}}" bindtap="toggleGoalStatus">{{item.status === 1 ? '进行中' : (item.status === 2 ? '已完成' : '已放弃')}}</view>
+    </view>
+    <view class="goal-meta">
+      <text class="tag">{{typeText[item.type]}}</text>
+      <text class="tag" wx:if="{{item.target_value}}">🎯 {{item.target_value}}</text>
+      <text class="tag" wx:if="{{item.deadline}}">⏰ {{item.deadline}}</text>
+    </view>
+    <view class="goal-actions">
+      <view class="goal-btn primary" data-id="{{item.id}}" bindtap="genPlan" wx:if="{{aiEnabled}}">📋 生成今日任务</view>
+      <view class="goal-btn" data-id="{{item.id}}" bindtap="editGoal">编辑</view>
+      <view class="goal-btn danger" data-id="{{item.id}}" bindtap="delGoal">删除</view>
+    </view>
+  </view>
+  <view class="empty" wx:if="{{goals.length === 0 && !showGoalForm}}">
+    还没有目标，点「＋添加」立一个目标吧
+  </view>
+
+  <!-- ============ 其他入口 ============ -->
+  <view class="menu-list">
+    <view class="menu-item" bindtap="goPlan">
+      <view class="menu-icon">📋</view>
+      <view class="menu-text">每日计划</view>
+      <view class="menu-arrow">›</view>
+    </view>
+    <view class="menu-item" bindtap="goSchedule">
+      <view class="menu-icon">📅</view>
+      <view class="menu-text">我的课表</view>
+      <view class="menu-arrow">›</view>
+    </view>
+    <view class="menu-item" bindtap="goFitness">
+      <view class="menu-icon">🏋️</view>
+      <view class="menu-text">健身房与器材</view>
+      <view class="menu-arrow">›</view>
+    </view>
+    <view class="menu-item" bindtap="goCuisine">
+      <view class="menu-icon">🍜</view>
+      <view class="menu-text">食堂饭菜</view>
+      <view class="menu-arrow">›</view>
+    </view>
+  </view>
+
+  <!-- 退出登录 -->
+  <button class="logout-btn" bindtap="onLogout">退出登录</button>
+</view>

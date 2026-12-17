@@ -1,0 +1,164 @@
+.head-bar {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-bottom: 24rpx;
+}
+
+.date-picker {
+  padding: 18rpx 24rpx;
+  background: #fffdf4;
+  border: 3rpx solid #3e3226;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #3e3226;
+}
+
+.arrow {
+  color: #8a7f6a;
+  margin-left: 8rpx;
+}
+
+.gen-btn {
+  flex: 1;
+  background: #7bbf5a;
+  color: #2c4a1e;
+  font-weight: 800;
+  border: 3rpx solid #3e3226;
+  border-radius: 16rpx;
+  padding: 18rpx;
+  font-size: 28rpx;
+  box-shadow: 0 4rpx 0 #3e3226;
+}
+
+.gen-tip {
+  text-align: center;
+  color: #4ca050;
+  font-size: 26rpx;
+  margin-bottom: 20rpx;
+  font-weight: 700;
+}
+
+/* 任务卡片 */
+.task-card {
+  display: flex;
+  align-items: center;
+  background: #f8f0dc;
+  border: 4rpx solid #3e3226;
+  border-radius: 20rpx;
+  box-shadow: 0 6rpx 0 #3e3226;
+  padding: 20rpx;
+  margin-bottom: 20rpx;
+}
+
+.task-card.done {
+  background: #eef6e6;
+}
+
+/* 左侧状态标识 */
+.task-status {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 104rpx;
+  padding: 10rpx 0;
+  margin-right: 18rpx;
+  border-radius: 14rpx;
+  border: 3rpx solid #3e3226;
+}
+
+.status-dot {
+  width: 20rpx;
+  height: 20rpx;
+  border-radius: 50%;
+  margin-bottom: 8rpx;
+  border: 2rpx solid #3e3226;
+}
+
+.status-text {
+  font-size: 22rpx;
+  font-weight: 800;
+  color: #3e3226;
+}
+
+/* 进行中：蓝色 */
+.status-0 {
+  background: #d6e8ff;
+}
+.status-0 .status-dot {
+  background: #3a86ff;
+}
+
+/* 已完成：绿色 */
+.status-1 {
+  background: #d9f2d0;
+}
+.status-1 .status-dot {
+  background: #52b788;
+}
+.status-1 .status-text {
+  color: #2c4a1e;
+}
+
+/* 中间任务内容 */
+.task-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.task-title {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #3e3226;
+  margin-bottom: 8rpx;
+}
+
+.task-card.done .task-title {
+  text-decoration: line-through;
+  color: #8a7f6a;
+}
+
+.task-meta {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+/* 右侧操作按钮 */
+.task-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+  flex-shrink: 0;
+  margin-left: 16rpx;
+}
+
+.action-btn {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 14rpx;
+  border: 3rpx solid #3e3226;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+  font-weight: 800;
+  box-shadow: 0 3rpx 0 #3e3226;
+}
+
+.action-done {
+  background: #7bbf5a;
+  color: #2c4a1e;
+}
+
+.task-card.done .action-done {
+  background: #e8dcc0;
+  color: #8a7f6a;
+}
+
+.action-del {
+  background: #f5c542;
+  color: #3e3226;
+}

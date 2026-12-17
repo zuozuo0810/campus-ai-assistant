@@ -1,0 +1,43 @@
+<image class="bg-layer" src="/images/bg-sky.png" mode="aspectFill" />
+<view class="container page-content">
+  <!-- 日期 + 生成按钮 -->
+  <view class="head-bar">
+    <picker mode="date" value="{{taskDate}}" bindchange="onDateChange">
+      <view class="date-picker">📅 {{taskDate}} <text class="arrow">▾</text></view>
+    </picker>
+    <button class="gen-btn" bindtap="onGenPlan" loading="{{generating}}" wx:if="{{aiEnabled}}">✨ AI 生成计划</button>
+  </view>
+
+  <!-- AI 生成中提示 -->
+  <view class="gen-tip" wx:if="{{generating}}">AI 正在根据你的课表和目标安排计划...</view>
+
+  <!-- 任务列表 -->
+  <block wx:if="{{tasks.length > 0}}">
+    <view class="task-card {{item.done === 1 ? 'done' : ''}}" wx:for="{{tasks}}" wx:key="id">
+      <!-- 左侧状态标识 -->
+      <view class="task-status status-{{item.done}}">
+        <view class="status-dot"></view>
+        <view class="status-text">{{item.done === 1 ? '已完成' : '进行中'}}</view>
+      </view>
+
+      <!-- 中间任务内容 -->
+      <view class="task-body">
+        <view class="task-title" data-id="{{item.id}}" data-title="{{item.title}}" bindtap="editTask">{{item.title}}</view>
+        <view class="task-meta">
+          <text class="tag">{{typeText[item.type]}}</text>
+          <text class="tag" wx:if="{{item.time_slot}}">🕐 {{item.time_slot}}</text>
+          <text class="tag" wx:if="{{item.duration}}">⏱ {{item.duration}}</text>
+        </view>
+      </view>
+
+      <!-- 右侧操作：✓ 完成 / ✗ 删除 -->
+      <view class="task-actions">
+        <view class="action-btn action-done" data-id="{{item.id}}" data-done="{{item.done}}" bindtap="toggleDone">
+          {{item.done === 1 ? '↺' : '✓'}}
+        </view>
+        <view class="action-btn action-del" data-id="{{item.id}}" bindtap="deleteTask">✗</view>
+      </view>
+    </view>
+  </block>
+  <view class="empty" wx:else>今天还没有计划，点右上角「＋」手动添加一条吧</view>
+</view>

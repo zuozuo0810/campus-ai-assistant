@@ -1,0 +1,95 @@
+<image class="bg-layer" src="/images/bg-sky.png" mode="aspectFill" />
+<view class="container page-content">
+  <!-- 顶部问候 -->
+  <view class="greeting">
+    <view class="hello">你好，{{userName}} 👋</view>
+    <view class="date">{{todayText}}</view>
+  </view>
+
+  <!-- AI 小人横幅（AI 功能开启时才显示） -->
+  <view class="ai-banner" bindtap="goChat" wx:if="{{aiEnabled}}">
+    <image class="ai-avatar-img" src="/images/ai-assistant.jpg" mode="aspectFit"></image>
+    <view class="ai-info">
+      <view class="ai-title">校园 AI 助手</view>
+      <view class="ai-sub">点我问今天吃什么、有哪些课、怎么安排健身</view>
+      <!-- AI 伙伴等级 + 经验进度条 -->
+      <view class="ai-level-box">
+        <view class="ai-level-badge">Lv.{{exp.level}}</view>
+        <view class="ai-level-bar">
+          <view class="ai-level-fill" style="width: {{exp.progress}}%"></view>
+        </view>
+        <view class="ai-level-num">{{exp.exp_in_level}}/{{exp.exp_to_next}}</view>
+      </view>
+    </view>
+    <view class="ai-arrow">›</view>
+  </view>
+
+  <!-- 功能入口宫格 -->
+  <view class="grid">
+    <view class="grid-item" bindtap="goCuisine">
+      <view class="grid-icon">🍜</view>
+      <view class="grid-text">食堂饭菜</view>
+    </view>
+    <view class="grid-item" bindtap="goFitness">
+      <view class="grid-icon">🏋️</view>
+      <view class="grid-text">健身房</view>
+    </view>
+    <view class="grid-item" bindtap="goSchedule">
+      <view class="grid-icon">📅</view>
+      <view class="grid-text">我的课表</view>
+    </view>
+    <view class="grid-item" bindtap="goGoal">
+      <view class="grid-icon">🎯</view>
+      <view class="grid-text">我的目标</view>
+    </view>
+    <view class="grid-item" bindtap="goPlan">
+      <view class="grid-icon">📋</view>
+      <view class="grid-text">每日计划</view>
+    </view>
+    <view class="grid-item" bindtap="goChat" wx:if="{{aiEnabled}}">
+      <view class="grid-icon">💬</view>
+      <view class="grid-text">AI 对话</view>
+    </view>
+  </view>
+
+  <!-- 今日计划 -->
+  <view class="card">
+    <view class="card-head">
+      <view class="title">📋 今日计划</view>
+      <view class="more" bindtap="goPlan">全部 ›</view>
+    </view>
+    <block wx:if="{{todayPlans.length > 0}}">
+      <view class="course-item" wx:for="{{todayPlans}}" wx:key="index">
+        <view class="course-top">
+          <view class="course-status" wx:if="{{item.kind === 'task'}}" data-id="{{item.id}}" data-done="{{item.done}}" catchtap="onPlanToggle">
+            {{item.done ? '✅' : '⭕'}}
+          </view>
+          <view class="course-name {{item.done ? 'done' : ''}}">
+            <text wx:if="{{item.kind === 'course'}}">📅 </text>{{item.title}}
+          </view>
+          <view class="edit-hint" wx:if="{{item.kind === 'task'}}" data-id="{{item.id}}" data-title="{{item.title}}" catchtap="onPlanEdit">✏️</view>
+        </view>
+        <view class="course-meta">{{item.meta}}</view>
+      </view>
+    </block>
+    <view class="empty" wx:else>今天还没有安排，点「每日计划」添加一条吧～</view>
+  </view>
+
+  <!-- 今日推荐 -->
+  <view class="card">
+    <view class="card-head">
+      <view class="title">🍽️ 今日推荐菜品</view>
+      <view class="more" bindtap="goCuisine">全部 ›</view>
+    </view>
+    <block wx:if="{{recommendCuisines.length > 0}}">
+      <view class="cuisine-item" wx:for="{{recommendCuisines}}" wx:key="id">
+        <view class="cuisine-info">
+          <view class="cuisine-name">{{item.name}}</view>
+          <view class="cuisine-meta">{{item.canteen}} · {{item.stall}}</view>
+        </view>
+        <view class="cuisine-price">¥{{item.price}}</view>
+      </view>
+    </block>
+    <view class="empty" wx:else>加载中...</view>
+  </view>
+</view>

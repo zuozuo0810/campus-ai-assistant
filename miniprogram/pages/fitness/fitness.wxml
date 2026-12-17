@@ -1,0 +1,36 @@
+<image class="bg-layer" src="/images/bg-sky.png" mode="aspectFill" />
+<view class="container page-content">
+  <!-- 切换 -->
+  <view class="tabs">
+    <view class="tab {{tab === 'gym' ? 'on' : ''}}" bindtap="setTab" data-tab="gym">健身房</view>
+    <view class="tab {{tab === 'equip' ? 'on' : ''}}" bindtap="setTab" data-tab="equip">健身器材</view>
+  </view>
+
+  <!-- 健身房列表 -->
+  <block wx:if="{{tab === 'gym'}}">
+    <view class="card" wx:for="{{gyms}}" wx:key="id">
+      <view class="gym-head">
+        <view class="gym-name">{{item.name}}</view>
+        <view class="gym-capacity">可容纳 {{item.capacity}} 人</view>
+      </view>
+      <view class="gym-location">📍 {{item.location}}</view>
+      <view class="gym-desc" wx:if="{{item.description}}">{{item.description}}</view>
+      <view class="gym-time">🕐 {{item.open_time}} - {{item.close_time}}</view>
+    </view>
+    <view class="empty" wx:if="{{gyms.length === 0}}">暂无健身房数据</view>
+  </block>
+
+  <!-- 器材列表 -->
+  <block wx:else>
+    <view class="card" wx:for="{{equips}}" wx:key="id">
+      <view class="gym-head">
+        <view class="gym-name">{{item.name}}</view>
+        <view class="gym-capacity">数量 {{item.quantity}}</view>
+      </view>
+      <view class="gym-location">🏠 {{item.gym_name}}</view>
+      <view class="gym-desc" wx:if="{{item.spec}}">型号：{{item.spec}}</view>
+      <view class="gym-desc" wx:if="{{item.description}}">{{item.description}}</view>
+    </view>
+    <view class="empty" wx:if="{{equips.length === 0}}">暂无器材数据</view>
+  </block>
+</view>

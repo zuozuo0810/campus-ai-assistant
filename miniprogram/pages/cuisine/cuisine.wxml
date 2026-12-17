@@ -1,0 +1,37 @@
+<image class="bg-layer" src="/images/bg-sky.png" mode="aspectFill" />
+<view class="container page-content">
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <input class="search-input" placeholder="搜索菜品 / 食堂 / 原料..." value="{{keyword}}"
+           bindinput="onSearchInput" confirm-type="search" bindconfirm="onSearch" />
+    <button class="search-btn" bindtap="onSearch">搜索</button>
+  </view>
+
+  <!-- 食堂筛选 -->
+  <scroll-view scroll-x class="canteen-scroll" show-scrollbar="{{false}}">
+    <view class="canteen-tag {{canteen === '' ? 'on' : ''}}" bindtap="filterCanteen" data-canteen="">全部</view>
+    <view class="canteen-tag {{canteen === item ? 'on' : ''}}" wx:for="{{canteens}}" wx:key="*this"
+          bindtap="filterCanteen" data-canteen="{{item}}">{{item}}</view>
+  </scroll-view>
+
+  <!-- 菜品列表 -->
+  <block wx:if="{{list.length > 0}}">
+    <view class="cuisine-card" wx:for="{{list}}" wx:key="id">
+      <view class="cuisine-img-wrap">
+        <image class="cuisine-img" wx:if="{{item.img}}" src="{{item.img}}" mode="aspectFill"></image>
+        <view class="cuisine-img cuisine-img-placeholder" wx:else>🍜</view>
+      </view>
+      <view class="cuisine-body">
+        <view class="cuisine-name">{{item.name}}</view>
+        <view class="cuisine-tags">
+          <text class="tag">{{item.canteen}}</text>
+          <text class="tag">{{item.stall}}</text>
+        </view>
+        <view class="cuisine-ingredients">原料：{{item.ingredients}}</view>
+        <view class="cuisine-desc" wx:if="{{item.description}}">{{item.description}}</view>
+      </view>
+      <view class="cuisine-price">¥{{item.price}}</view>
+    </view>
+  </block>
+  <view class="empty" wx:else>没有找到相关菜品</view>
+</view>

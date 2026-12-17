@@ -1,0 +1,43 @@
+<image class="bg-layer" src="/images/bg-sky.png" mode="aspectFill" />
+<view class="container page-content">
+  <!-- 新增目标 -->
+  <view class="card add-card">
+    <view class="card-head">
+      <view class="title">🎯 添加新目标</view>
+    </view>
+    <view class="field">
+      <input class="input" placeholder="目标标题，如：期末高数考90分" value="{{form.title}}" bindinput="onTitleInput" />
+    </view>
+    <view class="type-row">
+      <view class="type-tag {{form.type === 'study' ? 'on' : ''}}" data-type="study" bindtap="setType">📚 学习</view>
+      <view class="type-tag {{form.type === 'fitness' ? 'on' : ''}}" data-type="fitness" bindtap="setType">🏋️ 健身</view>
+      <view class="type-tag {{form.type === 'diet' ? 'on' : ''}}" data-type="diet" bindtap="setType">🍜 饮食</view>
+      <view class="type-tag {{form.type === 'other' ? 'on' : ''}}" data-type="other" bindtap="setType">✨ 其他</view>
+    </view>
+    <view class="field">
+      <input class="input" placeholder="期望值（如：90分 / 减脂3kg）" value="{{form.target_value}}" bindinput="onTargetInput" />
+    </view>
+    <view class="field">
+      <input class="input" placeholder="截止时间（如：期末前 / 一个月后）" value="{{form.deadline}}" bindinput="onDeadlineInput" />
+    </view>
+    <button class="btn-gold add-btn" bindtap="onAddGoal">添加目标</button>
+  </view>
+
+  <!-- 目标列表 -->
+  <view class="card" wx:for="{{goals}}" wx:key="id">
+    <view class="goal-head">
+      <view class="goal-title">{{item.title}}</view>
+      <view class="goal-status" data-id="{{item.id}}" data-status="{{item.status}}" bindtap="toggleStatus">{{item.status === 1 ? '进行中' : (item.status === 2 ? '已完成' : '已放弃')}}</view>
+    </view>
+    <view class="goal-meta">
+      <text class="tag">{{typeText[item.type]}}</text>
+      <text class="tag" wx:if="{{item.target_value}}">🎯 {{item.target_value}}</text>
+      <text class="tag" wx:if="{{item.deadline}}">⏰ {{item.deadline}}</text>
+    </view>
+    <view class="goal-actions">
+      <view class="goal-btn" data-id="{{item.id}}" bindtap="genPlan" wx:if="{{aiEnabled}}">📋 AI 生成今日计划</view>
+      <view class="goal-btn danger" data-id="{{item.id}}" bindtap="delGoal">删除</view>
+    </view>
+  </view>
+  <view class="empty" wx:if="{{goals.length === 0}}">还没有目标，先添加一个吧</view>
+</view>

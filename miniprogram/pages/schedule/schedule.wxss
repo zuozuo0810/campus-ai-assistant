@@ -1,0 +1,82 @@
+.action-bar {
+  display: flex;
+  gap: 16rpx;
+  margin-bottom: 24rpx;
+}
+
+.action-btn {
+  flex: 1;
+  text-align: center;
+  padding: 20rpx;
+  border: 4rpx solid #3e3226;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 800;
+  background: #f8f0dc;
+  color: #3e3226;
+  box-shadow: 0 5rpx 0 #3e3226;
+}
+
+.action-btn.add {
+  background: #7bbf5a;
+  color: #2c4a1e;
+}
+
+.action-btn.cam {
+  background: #f5c542;
+  color: #3e3226;
+}
+
+.week-group {
+  margin-bottom: 24rpx;
+}
+
+.week-header {
+  font-size: 30rpx;
+  font-weight: 800;
+  color: #2c4a1e;
+  margin-bottom: 12rpx;
+  text-shadow: 2rpx 2rpx 0 #fff;
+}
+
+.course-card {
+  margin-bottom: 16rpx;
+}
+
+.course-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.course-name {
+  font-size: 30rpx;
+  font-weight: 800;
+  color: #3e3226;
+}
+
+.course-ops {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.course-edit {
+  font-size: 24rpx;
+  color: #4ca050;
+  padding: 4rpx 12rpx;
+  font-weight: 700;
+}
+
+.course-del {
+  font-size: 24rpx;
+  color: #b8493f;
+  padding: 4rpx 12rpx;
+  font-weight: 700;
+}
+
+.course-meta {
+  display: flex;
+  flex-wrap: wrap;
+}

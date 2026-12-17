@@ -1,0 +1,30 @@
+<image class="bg-layer" src="/images/bg-sky.png" mode="aspectFill" />
+<view class="container page-content">
+  <!-- 顶部操作入口 -->
+  <view class="action-bar">
+    <view class="action-btn add" bindtap="goAdd">➕ 添加课程</view>
+    <view class="action-btn cam" bindtap="goCamera">📷 拍照识别</view>
+  </view>
+
+  <!-- 按星期分组 -->
+  <block wx:if="{{weekList.length > 0}}">
+    <view class="week-group" wx:for="{{weekList}}" wx:key="weekday" wx:for-item="week">
+      <view class="week-header">📅 {{week.weekday_text}}</view>
+      <view class="card course-card" wx:for="{{week.courses}}" wx:key="id">
+        <view class="course-top">
+          <view class="course-name">{{item.course_name}}</view>
+          <view class="course-ops">
+            <view class="course-edit" data-id="{{item.id}}" data-weekday="{{item.weekday}}" data-period="{{item.period}}" data-start_time="{{item.start_time}}" data-end_time="{{item.end_time}}" data-course_name="{{item.course_name}}" data-location="{{item.location}}" bindtap="editCourse">编辑</view>
+            <view class="course-del" data-id="{{item.id}}" data-name="{{item.course_name}}" bindtap="delCourse">删除</view>
+          </view>
+        </view>
+        <view class="course-meta">
+          <text class="tag">🕐 {{item.period}}</text>
+          <text class="tag" wx:if="{{item.start_time}}">{{item.start_time}}{{item.end_time ? '-' + item.end_time : ' 开始'}}</text>
+          <text class="tag" wx:if="{{item.location}}">📍 {{item.location}}</text>
+        </view>
+      </view>
+    </view>
+  </block>
+  <view class="empty" wx:else>还没有课表，点上方「添加课程」或「拍照识别」录入你的课表吧</view>
+</view>

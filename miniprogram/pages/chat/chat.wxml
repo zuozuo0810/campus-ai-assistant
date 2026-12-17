@@ -1,0 +1,55 @@
+<image class="bg-layer" src="/images/bg-sky.png" mode="aspectFill" />
+<view class="chat-container page-content">
+  <!-- 消息列表 -->
+  <scroll-view scroll-y class="message-list" scroll-into-view="msg-{{scrollTo}}" enhanced show-scrollbar="{{false}}">
+    <view id="msg-0" class="welcome" wx:if="{{messages.length === 0}}">
+      <view class="welcome-icon">🤖</view>
+      <view class="welcome-text">你好，我是校园AI助手</view>
+      <view class="welcome-hint">可以问我菜品、课表、健身房、器材、学习计划</view>
+      <view class="quick-row">
+        <view class="quick-chip" bindtap="quickAsk" data-q="学校食堂有什么好吃的菜？推荐几道">🍜 今天吃什么</view>
+        <view class="quick-chip" bindtap="quickAsk" data-q="我今天有哪些课？">📅 今天有课吗</view>
+        <view class="quick-chip" bindtap="quickAsk" data-q="健身房有哪些健身器材？">🏋️ 健身房器材</view>
+        <view class="quick-chip" bindtap="quickAsk" data-q="我想制定一个目标，帮我一起规划一下">🎯 制定目标</view>
+        <view class="quick-chip" bindtap="quickAsk" data-q="帮我安排今天的学习和健身计划">📋 生成今日计划</view>
+      </view>
+    </view>
+
+    <block wx:for="{{messages}}" wx:key="index">
+      <!-- 用户消息 -->
+      <view id="msg-{{index + 1}}" class="message message-user" wx:if="{{item.role === 'user'}}">
+        <view class="bubble bubble-user">
+          <image wx:if="{{item.image}}" class="msg-image" src="{{item.image}}" mode="widthFix" />
+          <text wx:if="{{item.content}}">{{item.content}}</text>
+        </view>
+      </view>
+      <!-- AI 回复：markdown 渲染 -->
+      <view id="msg-{{index + 1}}" class="message message-ai" wx:if="{{item.role === 'assistant'}}">
+        <view class="avatar">🤖</view>
+        <view class="bubble bubble-ai">
+          <rich-text wx:if="{{item.html}}" nodes="{{item.html}}"></rich-text>
+          <text wx:else>{{item.content}}</text>
+        </view>
+      </view>
+    </block>
+
+    <!-- 加载指示器 -->
+    <view class="message message-ai" wx:if="{{loading}}">
+      <view class="avatar">🤖</view>
+      <view class="bubble bubble-ai loading">
+        <view class="dot"></view>
+        <view class="dot"></view>
+        <view class="dot"></view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 输入区域 -->
+  <view class="input-area">
+    <view class="photo-btn" bindtap="onChooseImage" hover-class="photo-btn-hover">📷</view>
+    <input class="input" placeholder="输入你的问题..." value="{{inputValue}}"
+           bindinput="onInput" confirm-type="send" bindconfirm="onSend"
+           disabled="{{loading}}" adjust-position="{{false}}" />
+    <view class="send-btn {{loading || !inputValue ? 'send-btn-disabled' : ''}}" bindtap="onSend">➤</view>
+  </view>
+</view>
