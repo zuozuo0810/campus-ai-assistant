@@ -1,0 +1,30 @@
+# 本地虚拟环境与缓存（不能进镜像）
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+
+# 含密钥的本地配置，绝对不能打进镜像
+.env
+.env.*
+
+# 版本控制与编辑器
+.git/
+.gitignore
+.vscode/
+.idea/
+
+# 文档与部署文件（镜像里不需要）
+*.md
+deploy/
+
+# 本地上传的图片（生产环境挂载卷，不打包）
+uploads/*
+
+# 前端目录（后端镜像不需要）
+../frontend/
+../miniprogram/

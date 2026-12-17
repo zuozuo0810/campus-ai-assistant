@@ -1,0 +1,53 @@
+# ============================================================
+# HTTPS 配置模板 —— 备案通过后再启用
+#
+# 启用步骤：
+#   1. 把本文件改名为 ssl.conf（nginx 只加载 *.conf）
+#   2. 申请 SSL 证书，放到 backend/deploy/nginx/ssl/
+#        fullchain.pem（证书链）
+#        privkey.pem  （私钥）
+#   3. docker-compose.yml 中取消 443 端口与 ssl 卷的注释
+#   4. 执行：docker compose up -d nginx
+#
+# 注意：未备案的域名无法在小程序中访问，但不影响服务器本地 https 测试。
+# ============================================================
+
+server {
+    listen 443 ssl;
+    server_name 你的域名;   # ← 改成你的实际域名，例如 api.example.com
+
+    ssl_certificate     /etc/nginx/ssl/fullchain.pem;
+    ssl_certificate_key /etc/nginx/ssl/privkey.pem;
+    ssl_protocols       TLSv1.2 TLSv1.3;
+    ssl_ciphers         HIGH:!aNULL:!MD5;
+
+    client_max_body_size 20m;
+
+    # 关闭缓冲，保证聊天流式接口（SSE）逐字返回
+    proxy_buffering off;
+    proxy_read_timeout 300s;
+    proxy_send_timeout 300s;
+
+    location / {
+        proxy_pass http://backend:8000;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto https;
+        proxy_buffering off;
+    }
+
+    location /uploads/ {
+        proxy_pass http://backend:8000/uploads/;
+        proxy_set_header Host $host;
+        expires 7d;
+    }
+}
+
+# 备案通过后，建议再开启 80 → 443 强制跳转（取消下面注释即可）
+# server {
+#     listen 80;
+#     server_name 你的域名;
+#     return 301 https://$host$request_uri;
+# }

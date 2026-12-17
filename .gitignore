@@ -1,0 +1,58 @@
+# 环境配置（含密钥）
+backend/.env
+backend/.env.production
+backend/.env.prod
+backend/.env.local
+
+# 数据库导出（含真实用户数据）
+backend/deploy/db_dump.sql
+
+# SSL 证书私钥
+backend/deploy/nginx/ssl/
+
+# Python
+backend/.venv/
+backend/__pycache__/
+backend/**/__pycache__/
+*.pyc
+*.pyo
+
+# Node
+frontend/node_modules/
+frontend/dist/
+miniprogram/node_modules/
+
+# 上传文件
+backend/uploads/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# 日志
+*.log
+
+# 数据库导出：任何 .sql 都不入库
+*.sql
+
+# 本地覆盖配置（Vite 优先加载 .local，不入库）
+.env.local
+.env.*.local
+
+# 本地调试脚本（含硬编码 token / key，不入库）
+backend/deploy/*.sh
+
+# 工具目录与构建产物
+.workbuddy/
+generated-images/
+output/
+
+# 微信开发者工具私有配置
+miniprogram/project.private.config.json
+
+# 前端生产环境变量（本地文件）
+frontend/.env.production
